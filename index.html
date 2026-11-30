@@ -157,7 +157,7 @@ A.innerHTML=`<button class='b l back' onclick='WANT=null;go(roleScr)'>⬅ Back</
 pin?`<p class='tag'>Enter your PIN</p><input id='p1' type='password' inputmode='numeric' maxlength='8'><button class='b' onclick='chkPin()'>🔓 Login</button></div>`:
 `<p class='tag'>First time: create a new PIN (at least 4 digits). Please remember it.</p><input id='p1' type='password' inputmode='numeric' maxlength='8' placeholder='New PIN'><input id='p2' type='password' inputmode='numeric' maxlength='8' placeholder='Confirm PIN'><button class='b' onclick='newPin()'>✔ Create PIN</button></div>`)}
 function loginOk(){S.role=WANT;WANT=null;save();startSync();start()}
-function chkPin(){const v=$('#p1').value,op=(S.conf._owner||{}).pin,ap=WANT=='owner'||!S.campus?null:CF(S.campus).pin;if(v&&(WANT=='owner'?v===op:(v===ap||v===op)))loginOk();else alert('❌ Incorrect PIN')}
+function chkPin(){const v=$('#p1').value.trim(),op=String((S.conf._owner||{}).pin??''),ap=WANT=='owner'||!S.campus?'':String(CF(S.campus).pin??'');if(v&&(WANT=='owner'?v===op:((ap&&v===ap)||(op&&v===op))))loginOk();else alert('❌ Incorrect PIN')}
 function newPin(){const a=$('#p1').value,b=$('#p2').value;if(a.length<4)return alert('PIN must be at least 4 digits');if(a!==b)return alert('PINs do not match');
 if(WANT=='owner'){S.conf._owner={pin:a};FB&&FB.set('conf','_owner',{pin:a})}else{CF(S.campus).pin=a;pushConf(S.campus)}loginOk()}
 function nameScr(){const m=S.campus,t=CF(m).teachers;hdr('Select Your Name');
