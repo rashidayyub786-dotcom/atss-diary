@@ -54,7 +54,7 @@ off[4]=len;add(`4 0 obj\n<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/Co
 const c=`q ${W} 0 0 ${H} 0 0 cm /I Do Q`;o(5,`<</Length ${c.length}>>\nstream\n${c}\nendstream`);const x=len;add('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(n=>String(off[n]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(P,{type:'application/pdf'})}
 
 function toast(t){let d=document.getElementById('err');if(!d){d=document.createElement('div');d.id='err';d.style.cssText='position:fixed;left:10px;right:10px;bottom:14px;z-index:99;background:#b3261e;color:#fff;padding:12px 14px;border-radius:12px;font:13px sans-serif;box-shadow:0 4px 14px #0005';d.onclick=()=>d.remove();document.body.appendChild(d)}d.textContent=t+'  (tap to close)'}
-addEventListener('error',e=>toast('⚠️ Error: '+(e.message||e)+' @'+(e.lineno||'')));addEventListener('unhandledrejection',e=>toast('⚠️ Error: '+((e.reason&&e.reason.message)||e.reason)));
+addEventListener('error',e=>e.filename&&!/gstatic/.test(e.filename)&&toast('⚠️ Error: '+(e.message||e)+' @'+(e.lineno||'')));addEventListener('unhandledrejection',e=>console.log('bg error',e.reason));
 /* ===== ATSS Diary v2 ===== */
 const FBC={apiKey:"AIzaSyD9tJKWQ5uEB5nZPYYQXmA9SHwDsZjMw2Y",authDomain:"atss-diary.firebaseapp.com",projectId:"atss-diary",storageBucket:"atss-diary.firebasestorage.app",messagingSenderId:"457895904049",appId:"1:457895904049:web:170df908289fb8b057a610"};
 const C10=['Grade 1','Grade 2','Grade 3','Grade 4','Grade 5','Grade 6','Grade 7','Grade 8','Grade 9','Grade 10'];
@@ -121,7 +121,7 @@ async function fetchDate(d){if(!fbOk()||d>=dk(new Date(Date.now()-14*864e5)))ret
 for(const m of ms){const key=m+d;if(FETCHED[key])continue;FETCHED[key]=1;try{const q=await FB.F.getDocs(FB.F.query(FB.F.collection(FB.db,'diary'),FB.F.where('k','==',m+'__'+d)));q.forEach(x=>pullDiary(x.data()));rr()}catch(e){FETCHED[key]=0}}}
 async function fbInit(){try{const V='https://www.gstatic.com/firebasejs/10.12.2/';
 const[A1,A2,F]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
-const app=A1.initializeApp(FBC);let db;try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentSingleTabManager()})})}catch(e){db=F.getFirestore(app)}
+const app=A1.initializeApp(FBC);let db;try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){db=F.getFirestore(app)}
 const au=A2.getAuth(app);FB={F,db,au,set:(col,id,o,mg=true)=>F.setDoc(F.doc(db,col,id),o,{merge:mg}).catch(er)};
 A2.onAuthStateChanged(au,u=>{if(!u)return A2.signInAnonymously(au).catch(er);startSync();flush();rr()})}catch(e){console.log('Firebase load nahi hua',e);badge()}}
 function badge(){const b=$('#sync');if(!b)return;const n=Object.keys(S.dq).length+Object.keys(S.cq).length+(S.tq||[]).length+(S.gq||[]).length;
