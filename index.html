@@ -277,35 +277,34 @@ function sylSv(mi,ci,si){const m=CAMPS[mi],cf=CF(m),c=cf.cls[ci],s=sylS(m,c)[si]
 /* ---- HD diary image ---- */
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Array.isArray(r)?r[0]:r;this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
 function wrap(x,t,w){const out=[];String(t).split('\n').forEach(p=>{let l='';p.split(' ').forEach(wd=>{const z=l?l+' '+wd:wd;if(x.measureText(z).width>w&&l){out.push(l);l=wd}else l=z});out.push(l)});return out}
-async function draw(m,d,c){const o=GD(m,d,c),W=600,P=14,SC=3,IN=16,CW=W-2*P-2*IN,cv=document.createElement('canvas'),x=cv.getContext('2d'),FF='"Segoe UI",Roboto,"Noto Naskh Arabic","Noto Nastaliq Urdu",sans-serif',RED='#c8102e';
-const f=(w,s)=>x.font=w+' '+s+'px '+FF,TS=21,LH=29,LG=19;
-const items=subsOf(m,c).filter(s=>has(o.e[s])).map(s=>{const e=o.e[s],rows=[],hw=[];
-if(e.chn)rows.push(['TOPIC',e.chn+(e.cd?'  ✔ Completed':'')]);if(e.obj)rows.push(["TODAY'S LEARNING",e.obj]);if(e.cw)rows.push(['CLASS WORK',e.cw]);
-if(e.x||e.no)hw.push(['HOME WORK',e.x||'No written homework today']);if(e.tc)hw.push(['TEST',e.tc==1?'✔ Test conducted ('+fmtD(e.tcd)+')':'✘ Test not conducted ('+fmtD(e.tcd)+')']);
-f('',TS);const R=rows.map(([l,t])=>[l,wrap(x,t,CW)]);f('600',TS);const H2=hw.map(([l,t])=>[l,wrap(x,t,CW-16)]);
-const tg=Object.keys(TAGS).filter(k=>e[k]),tn=e.t||tOf(m,c,s);f('bold',20);const sw=x.measureText(s).width;f('',13);const nw=tn?x.measureText(tn).width+8:0;f('bold',12);const tw=tg.reduce((a,k)=>a+x.measureText(TAGS[k][0]).width+22,0);const two=tg.length&&sw+nw+tw+30>CW;
-const bh=b=>b.reduce((h,[l,ls])=>h+LG+ls.length*LH+6,0);
-const h=42+(two?34:0)+8+bh(R)+(H2.length?bh(H2)+12:0)+8;return{s,e,t:tn,R,H2,tg,h,two}});
-const HD=112;let H=HD+12+items.reduce((a,i)=>a+i.h+12,0)+(items.length?0:90)+50;cv.width=W*SC;cv.height=H*SC;x.scale(SC,SC);x.textBaseline='alphabetic';
-x.fillStyle='#f2f2f2';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.fillRect(0,0,W,HD);x.fillStyle='#111';x.fillRect(0,0,W,5);x.fillStyle=RED;x.fillRect(0,HD-4,W,4);
-const im=new Image();im.src=LOGO;await im.decode();x.drawImage(im,P,16,78,80);
-x.textAlign='left';x.fillStyle='#111';f('800',21);x.fillText('Al-Tarbiyyah School System',P+88,44);x.fillStyle=RED;f('bold',16);x.fillText('ہر بچہ مستقبل کا ستارہ',P+88,70);
-x.fillStyle='#666';f('600',11.5);x.fillText(m.toUpperCase()+' | DAILY DIARY',P+88,92);
+async function draw(m,d,c){const o=GD(m,d,c),W=660,P=12,SC=2.8,CS=128,CC=(W-2*P-CS)/2,XA=P,XB=P+CS,XC=XB+CC,XE=W-P,PD=9,cv=document.createElement('canvas'),x=cv.getContext('2d'),FF='"Segoe UI",Roboto,"Noto Naskh Arabic","Noto Nastaliq Urdu",sans-serif',RED='#c8102e';
+const f=(w,s)=>x.font=w+' '+s+'px '+FF,TS=17,LH=23;
+const items=subsOf(m,c).filter(s=>has(o.e[s])).map(s=>{const e=o.e[s];
+f('bold',TS);const tp=e.chn?wrap(x,e.chn+(e.cd?' ✔':''),CC-2*PD):[];f('',TS);const cw=e.cw?wrap(x,e.cw,CC-2*PD):[];
+f('600',TS);const hw=wrap(x,e.x||(e.no?'No written homework':'—'),CC-2*PD);f('',13);const ts=e.tc?wrap(x,e.tc==1?'✔ Test conducted ('+fmtD(e.tcd)+')':'✘ Test not conducted',CC-2*PD):[];
+f('bold',16);const sl=wrap(x,s,CS-2*PD);const t=e.t||tOf(m,c,s);f('',11.5);const tl=t?wrap(x,t,CS-2*PD):[];
+const tg=Object.keys(TAGS).filter(k=>e[k]);f('bold',10.5);let px=0,py=0;const pl=tg.map(k=>{const w=x.measureText(TAGS[k][0]).width+12;if(px+w>CS-2*PD&&px){px=0;py+=19}const r=[k,px,py,w];px+=w+4;return r});
+const hs=sl.length*20+tl.length*15+(pl.length?py+24:0),hc=(tp.length+cw.length)*LH+(tp.length&&cw.length?4:0),hh=hw.length*LH+(ts.length?ts.length*17+4:0);
+return{s,e,sl,tl,pl,tp,cw,hw,ts,T:e.tw||e.to,h:Math.max(hs,hc,hh,LH)+2*PD}});
+const HD=96;let H=HD+10+34+items.reduce((a,i)=>a+i.h,0)+(items.length?0:60)+34;cv.width=W*SC;cv.height=H*SC;x.scale(SC,SC);x.textBaseline='alphabetic';
+x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#111';x.fillRect(0,0,W,5);x.fillStyle=RED;x.fillRect(0,HD-4,W,4);
+const im=new Image();im.src=LOGO;await im.decode();x.drawImage(im,P,13,66,68);
+x.textAlign='left';x.fillStyle='#111';f('800',19);x.fillText('Al-Tarbiyyah School System',P+76,37);x.fillStyle=RED;f('bold',14);x.fillText('ہر بچہ مستقبل کا ستارہ',P+76,59);
+x.fillStyle='#666';f('600',10.5);x.fillText(m.toUpperCase()+' | DAILY DIARY',P+76,78);
 const dd=new Date(d+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
-x.textAlign='right';x.fillStyle='#111';f('800',28);x.fillText(c,W-P,50);x.fillStyle=RED;f('bold',14);x.fillText(dd,W-P,76);x.textAlign='left';
-let y=HD+12;
+x.textAlign='right';x.fillStyle='#111';f('800',25);x.fillText(c,XE,42);x.fillStyle=RED;f('bold',13);x.fillText(dd,XE,64);x.textAlign='left';
+let y=HD+10;x.fillStyle='#111';x.fillRect(P,y,W-2*P,34);x.fillStyle='#fff';f('bold',13);x.fillText('SUBJECT',XA+PD,y+22);x.fillText('CLASS WORK',XB+PD,y+22);x.fillStyle='#ffb3bf';x.fillText('HOME WORK',XC+PD,y+22);y+=34;
 const txt=(t,X,Y,w)=>{const r=ar(t);x.direction=r?'rtl':'ltr';x.textAlign=r?'right':'left';x.fillText(t,r?X+w:X,Y);x.direction='ltr';x.textAlign='left'};
-items.forEach(it=>{x.fillStyle='#fff';x.beginPath();x.roundRect(P,y,W-2*P,it.h,8);x.fill();
-x.fillStyle=it.e.tw||it.e.to?RED:'#111';x.beginPath();x.roundRect(P,y,W-2*P,42,[8,8,0,0]);x.fill();
-x.fillStyle='#fff';f('bold',20);x.fillText(it.s,P+IN,y+28);let rx=W-P-IN;x.textAlign='right';if(it.t){f('',13);x.fillStyle='#ddd';x.fillText(it.t,rx,y+27);f('',13);rx-=x.measureText(it.t).width+12}
-let ty=y+10;if(it.two){rx=W-P-IN;ty=y+48}
-it.tg.slice().reverse().forEach(k=>{f('bold',12);const w=x.measureText(TAGS[k][0]).width+16;const on=it.two;x.fillStyle=k=='tw'||k=='to'?(on?RED:'#fff'):(on?'#333':'#ffffff33');x.beginPath();x.roundRect(rx-w,ty,w,22,11);x.fill();x.fillStyle=k=='tw'||k=='to'?(on?'#fff':RED):'#fff';x.textAlign='right';x.fillText(TAGS[k][0],rx-8,ty+16);rx-=w+6});
-x.textAlign='left';let yy=y+50+(it.two?34:0);it.R.forEach(([l,ls])=>{x.fillStyle=RED;f('bold',12);x.fillText(l,P+IN,yy+12);yy+=LG;x.fillStyle='#111';f('',TS);ls.forEach(t=>{txt(t,P+IN,yy+21,CW);yy+=LH});yy+=6});
-if(it.H2.length){const bh=it.H2.reduce((h,[l,ls])=>h+LG+ls.length*LH+6,0)+6;x.fillStyle='#fdecee';x.beginPath();x.roundRect(P+IN-8,yy,CW+16,bh,6);x.fill();x.fillStyle=RED;x.fillRect(P+IN-8,yy,4,bh);yy+=4;
-it.H2.forEach(([l,ls])=>{x.fillStyle=RED;f('bold',12);x.fillText((l=='HOME WORK'?'🏠 ':'📝 ')+l,P+IN+4,yy+12);yy+=LG;x.fillStyle='#111';f('600',TS);ls.forEach(t=>{txt(t,P+IN+4,yy+21,CW-16);yy+=LH});yy+=6})}
-y+=it.h+12});
-if(!items.length){x.fillStyle='#777';f('',20);x.textAlign='center';x.fillText('No diary written for today.',W/2,y+50);x.textAlign='left';y+=90}
-x.textAlign='center';x.fillStyle='#555';f('italic',13.5);x.fillText('Dear Parents, please check the diary daily and help with homework. Thank you!',W/2,y+20);
+items.forEach((it,i)=>{x.fillStyle=it.T?'#fdecee':(i%2?'#f5f5f5':'#fff');x.fillRect(P,y,W-2*P,it.h);x.fillStyle='#fff6f7';x.fillRect(XC,y,CC,it.h);if(it.T){x.fillStyle=RED;x.fillRect(P,y,4,it.h)}
+x.strokeStyle='#d6d6d6';x.lineWidth=1;x.beginPath();x.moveTo(P,y+it.h);x.lineTo(XE,y+it.h);x.moveTo(XB,y);x.lineTo(XB,y+it.h);x.moveTo(XC,y);x.lineTo(XC,y+it.h);x.stroke();
+let ys=y+PD;x.fillStyle=it.T?RED:'#111';f('bold',16);it.sl.forEach(l=>{x.fillText(l,XA+PD,ys+15);ys+=20});x.fillStyle='#777';f('',11.5);it.tl.forEach(l=>{x.fillText(l,XA+PD,ys+11);ys+=15});
+it.pl.forEach(([k,px,py,w])=>{x.fillStyle=k=='tw'||k=='to'?RED:'#333';x.beginPath();x.roundRect(XA+PD+px,ys+4+py,w,16,8);x.fill();x.fillStyle='#fff';f('bold',10.5);x.fillText(TAGS[k][0],XA+PD+6+px,ys+15.5+py)});
+let yc=y+PD;x.fillStyle=RED;f('bold',TS);it.tp.forEach(l=>{txt(l,XB+PD,yc+17,CC-2*PD);yc+=LH});if(it.tp.length&&it.cw.length)yc+=4;x.fillStyle='#222';f('',TS);it.cw.forEach(l=>{txt(l,XB+PD,yc+17,CC-2*PD);yc+=LH});
+let yh=y+PD;x.fillStyle='#111';f('600',TS);it.hw.forEach(l=>{txt(l,XC+PD,yh+17,CC-2*PD);yh+=LH});if(it.ts.length){yh+=4;x.fillStyle=RED;f('bold',13);it.ts.forEach(l=>{x.fillText(l,XC+PD,yh+13);yh+=17})}
+y+=it.h});
+x.strokeStyle='#111';x.lineWidth=1.2;x.strokeRect(P,HD+10,W-2*P,y-HD-10);
+if(!items.length){x.fillStyle='#777';f('',17);x.textAlign='center';x.fillText('No diary written for today.',W/2,y+36);x.textAlign='left';y+=60}
+x.textAlign='center';x.fillStyle='#555';f('italic',12);x.fillText('Dear Parents, please check the diary daily and help with homework. Thank you!',W/2,y+22);
 return new Promise(r=>cv.toBlob(r,'image/jpeg',.95))}
 async function sendDiary(m,d,c){const b=await draw(m,d,c),u=URL.createObjectURL(b),bm=await createImageBitmap(b),pdf=mkpdf(new Uint8Array(await b.arrayBuffer()),bm.width,bm.height),nm=('ATSS_Diary_'+c+'_'+d).replace(/\s/g,'_'),
 fj=new File([b],nm+'.jpg',{type:'image/jpeg'}),fp=new File([pdf],nm+'.pdf',{type:'application/pdf'}),ov=document.createElement('div');ov.className='ov';
