@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ATSS Star Post</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Nastaliq+Urdu:wght@500;700&family=Poppins:wght@600;700;800&family=Lobster&family=Gulzar&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Nastaliq+Urdu:wght@500;700&family=Poppins:wght@600;700;800&family=Lobster&family=Amiri:wght@700&family=Gulzar&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, proud, school notice-board cheer
    IDEA: a printed "Star of the Day" certificate card pinned for parents
@@ -230,7 +230,7 @@ function draw(){
   rr(28,24,W-56,200,42);x.fillStyle="#fff";sh(26);x.fill();x.shadowBlur=0;x.lineWidth=7;x.strokeStyle=acc;x.stroke();
   if(S.logo){const L=S.logo,k=Math.min(160/L.width,160/L.height);x.drawImage(L,128-L.width*k/2,124-L.height*k/2,L.width*k,L.height*k);}else{x.save();x.translate(128,124);x.scale(1.4,1.4);sunLogo(0,0,a);x.restore();}
   x.textAlign="center";x.textBaseline="alphabetic";const hk=+$('hs').value;x.fillStyle=a;x.font=fnt($('hf').value,Math.round(58*hk));x.fillText("Al-Tarbiyyah School System",632,44+60*hk,790);
-  x.fillStyle="#0f8a45";x.font=uf(Math.round(46*hk));x.fillText("التربیہ سکول سسٹم",632,44+140*hk,790);
+  x.fillStyle="#0f8a45";x.font=`700 ${Math.round(52*hk)}px Amiri`;x.fillText("التربیہ سکول سسٹم",632,44+140*hk,790);
   // title
   const t=$('ttl').value;x.textAlign="center";x.fillStyle="#fff";x.shadowColor="rgba(0,0,0,.25)";x.shadowBlur=14;
   x.font=urdu(t)?uf(64):fnt($('hf').value,78);x.fillText(t,W/2,306,640);x.shadowBlur=0;
@@ -304,7 +304,7 @@ function go(i,sc){steps.forEach((s,j)=>s.classList.toggle('on',j===i));[...$('ta
 steps.forEach((s,i)=>{if(i<steps.length-1){const b=document.createElement('button');b.className='btn g nx';b.textContent='Next →';b.onclick=()=>go(i+1,1);s.appendChild(b);}});
 $('tabs').onclick=e=>{const t=e.target.closest('.tab');if(t)go(+t.dataset.i,1);};go(0);
 chips();
-Promise.all(["800 78px 'Baloo 2'","700 34px 'Noto Nastaliq Urdu'","700 44px Poppins","600 32px Poppins","800 58px Poppins","400 58px Lobster","400 46px Gulzar"].map(f=>document.fonts.load(f).catch(()=>{}))).then(draw);
+Promise.all(["800 78px 'Baloo 2'","700 34px 'Noto Nastaliq Urdu'","700 44px Poppins","600 32px Poppins","800 58px Poppins","400 58px Lobster","400 46px Gulzar","700 52px Amiri"].map(f=>document.fonts.load(f).catch(()=>{}))).then(draw);
 draw();
 const fname=()=>`ATSS-${($('nm').value.trim()||'star').replace(/\s+/g,'-')}.jpg`;
 if(!window.claude){$('save').hidden=false;$('save').onclick=()=>C.toBlob(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fname();document.body.appendChild(a);a.click();a.remove();$('msg').textContent="Picture saved ✓";},"image/jpeg",.92);
