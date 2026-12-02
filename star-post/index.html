@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATSS Star Post</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Nastaliq+Urdu:wght@500;700&family=Poppins:wght@600;700;800&family=Lobster&family=Gulzar&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, proud, school notice-board cheer
+   IDEA: a printed "Star of the Day" certificate card pinned for parents
+   PICTURE: the live post preview itself, large, beside the controls
+   COLOUR and TYPE: ATSS blue + growing green + sun yellow; Baloo 2 for the card, Nastaliq for Urdu
+   LAYOUT: preview first on phone, then four simple steps */
+:root{color-scheme:light dark;--bg:light-dark(#f3f7ff,#0b1222);--card:light-dark(#fff,#141d33);--ink:light-dark(#10213f,#e9f0ff);--mut:light-dark(#5a6a88,#9fb0d0);--line:light-dark(#d9e3f5,#26324f);--blue:#0b5ed7;--green:#0f8a45;--sun:#ffc928}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/2 "Noto Nastaliq Urdu","Poppins",serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:10px max(4vw,16px);display:flex;align-items:center;gap:12px}
+header h1{font-size:24px;margin:0;line-height:2.1}
+header small{font-family:Poppins,sans-serif;opacity:.85;font-size:13px;line-height:1.3;display:block}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;max-width:1180px;margin:auto;padding:18px max(4vw,14px) 40px}
+.pv{position:sticky;top:12px;align-self:start}
+.pv img{width:100%;display:block;border-radius:16px;box-shadow:0 10px 30px #0b5ed733;background:#ddd;aspect-ratio:4/5}
+.hint{font-size:13px;color:var(--mut);text-align:center;margin:4px 0 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px 16px;margin-bottom:14px}
+.step h2{font-size:19px;margin:0 0 4px;color:var(--blue);line-height:2.2}
+:root[data-theme=dark] .step h2{color:#7fb2ff}
+.opt{font-size:13px;color:var(--mut);font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:0;font:inherit;font-size:16px;cursor:pointer;background:var(--blue);color:#fff;line-height:1}
+.btn.g{background:var(--green)}.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+label.f{display:block;font-size:14px;color:var(--mut)}
+input[type=text],select{width:100%;min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px Poppins,sans-serif;padding:0 10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.tab{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;line-height:1}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tab:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.step{display:none}.step.on{display:block}.nx{margin-top:14px;width:100%}
+input[type=color]{width:100%;height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:3px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:15px Poppins,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip span{font-family:"Noto Nastaliq Urdu";font-size:13px;color:var(--mut)}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}.chip.on span{color:#e5ffe9}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.sw.on{border-color:var(--ink)}
+textarea{width:100%;min-height:190px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:15px/1.9 "Noto Nastaliq Urdu",Poppins;padding:10px}
+.msg{font-size:14px;color:var(--green);min-height:24px}
+.camv{position:fixed;inset:0;background:#000;z-index:9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:12px}.camv[hidden]{display:none}.camv video{max-width:100%;max-height:78vh;border-radius:14px}.camv .btn.o{color:#fff;border-color:#ffffff88}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.pv{position:static}.pv img{width:auto;max-width:100%;max-height:55vh;margin:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.pv img{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header>
+  <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="10" fill="#ffc928"/><g stroke="#ffc928" stroke-width="3" stroke-linecap="round"><path d="M22 3v6M22 35v6M3 22h6M35 22h6M8.5 8.5l4 4M31.5 31.5l4 4M8.5 35.5l4-4M31.5 12.5l4-4"/></g></svg>
+  <div><h1>اسٹار پوسٹ بنائیں</h1><small>Al-Tarbiyyah School System</small></div>
+</header>
+<main>
+  <section class="pv">
+    <img id="out" alt="Student post preview">
+    <p class="hint">موبائل پر تصویر کو دبا کر رکھیں تو بھی محفوظ ہو جائے گی</p>
+  </section>
+  <section>
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+    <div class="step">
+      <h2>۱۔ بچے کی تصویر</h2>
+      <div class="row">
+        <button class="btn" id="camBtn">📷 کیمرہ کھولیں</button><input id="cam" type="file" accept="image/*" capture="environment" hidden>
+        <label class="btn o"><input id="gal" type="file" accept="image/*" hidden>گیلری سے</label>
+      </div>
+      <p class="msg" id="cmsg"></p>
+      <div class="grid" style="margin-top:8px">
+        <label class="f">زوم<input id="zoom" type="range" min="1" max="2.5" step=".05" value="1"></label>
+        <label class="f">اوپر / نیچے<input id="oy" type="range" min="-1" max="1" step=".05" value="-.2"></label>
+        <label class="f">روشنی<input id="lit" type="range" min=".8" max="1.4" step=".02" value="1.08"></label>
+      </div>
+    </div>
+    <div class="step">
+      <h2>۲۔ معلومات <span class="opt">(سب اختیاری)</span></h2>
+      <label class="f">بچے کا نام<input id="nm" type="text" placeholder="e.g. Ali Hassan" autocomplete="off"></label>
+      <div class="grid">
+        <label class="f">کلاس<select id="cls"></select></label>
+        <label class="f">سیکشن<select id="sec"><option value="">—</option><option>A</option><option>B</option><option>C</option></select></label>
+        <label class="f">کیمپس<select id="cmp"><option value="">—</option><option>Girls Campus</option><option>Boys Campus</option><option>Montessori</option></select></label>
+      </div>
+    </div>
+    <div class="step">
+      <h2>۳۔ خوبیاں چنیں <span class="opt">(زیادہ سے زیادہ ۶)</span></h2>
+      <div class="chips" id="q"></div>
+    </div>
+    <div class="step">
+      <h2>۴۔ ڈیزائن</h2>
+      <label class="f">عنوان<select id="ttl"></select></label>
+      <div class="grid">
+        <label class="f">اسکول نام و عنوان کی لکھائی<select id="hf"><option value="bold">Bold</option><option value="play">Playful</option><option value="style">Stylish</option></select></label>
+        <label class="f">بچے کے نام کی لکھائی<select id="nf"><option value="play">Playful</option><option value="bold">Bold</option><option value="style">Stylish</option></select></label>
+        <label class="f">بیک گراؤنڈ<select id="bg"><option value="rays">Sun Rays</option><option value="dots">Polka Dots</option><option value="stripes">Stripes</option><option value="note">Notebook</option><option value="chalk">Chalkboard</option><option value="confetti">Confetti</option></select></label>
+        <label class="f">تصویر کا فریم<select id="fr"><option value="round">Rounded</option><option value="circle">Circle</option><option value="flower">Flower</option><option value="arch">Arch</option></select></label>
+        <label class="f">اسکول نام کا سائز<input id="hs" type="range" min=".8" max="1.15" step=".01" value="1"></label>
+        <label class="f">اپنا رنگ<input id="c1" type="color" value="#0b5ed7"></label>
+        <label class="f">فریم کا رنگ<input id="c2" type="color" value="#ffffff"></label>
+      </div>
+      <p class="f" style="margin:8px 0 0">تیار رنگ:</p>
+      <div class="row" id="th"></div>
+      <div class="row" style="margin-top:10px">
+        <label class="btn o"><input id="lg" type="file" accept="image/*" hidden>اسکول کا لوگو لگائیں</label>
+      </div>
+    </div>
+    <div class="step">
+      <h2>۵۔ محفوظ کریں اور شیئر کریں</h2>
+      <div class="row">
+        <button class="btn g" id="save" hidden>⬇ تصویر محفوظ کریں</button>
+        <button class="btn" id="share" hidden>📤 واٹس ایپ / فیس بک پر شیئر</button>
+        <button class="btn" id="copy">کیپشن کاپی کریں</button>
+      </div>
+      <p class="msg" id="msg"></p>
+      <textarea id="cap" aria-label="Caption"></textarea>
+    </div>
+  </section>
+</main>
+<canvas id="cv" width="1080" height="1350" hidden></canvas>
+<div id="camv" class="camv" hidden><video id="vid" playsinline autoplay muted></video><div class="row"><button class="btn o" id="cx">بند کریں</button><button class="btn g" id="snap">📸 تصویر لیں</button><button class="btn o" id="flip" aria-label="Switch camera">🔄</button></div></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const C=$('cv'),x=C.getContext('2d'),W=1080,H=1350;
+const Q=[["Hard Working","محنتی"],["Intelligent","ذہین"],["On Time","وقت کا پابند"],["Well Dressed","صاف ستھرا لباس"],["Good Manners","با اخلاق"],["Neat Handwriting","خوش خط"],["Helpful","مددگار"],["Regular Attendance","باقاعدہ حاضری"],["Confident","پُراعتماد"],["Creative","تخلیقی"],["Brilliant Reader","بہترین قاری"],["Great Speaker","بہترین مقرر"]];
+const T=["Star of the Day","Student of the Week","Proud Moment","Well Done!","Shining Star","ماشاءاللہ!","شاباش!"];
+const TH={blue:["#0b5ed7","#38b6ff","#ffc928"],green:["#0f7a3d","#4cc970","#ffd23f"],sun:["#e8590c","#ffb627","#0b5ed7"],pink:["#c2185b","#f06292","#ffd54f"],purple:["#4527a0","#7e57c2","#ffca28"]};
+const S={img:null,logo:null,q:new Set(["Hard Working","Intelligent","On Time"]),th:"blue"};
+const cls=["","Playgroup","Nursery","Prep"].concat([...Array(10)].map((_,i)=>"Class "+(i+1)));
+$('cls').innerHTML=cls.map(c=>`<option value="${c}">${c||'—'}</option>`).join('');
+$('ttl').innerHTML=T.map(t=>`<option>${t}</option>`).join('');
+$('th').innerHTML=Object.entries(TH).map(([k,v])=>`<button class="sw" data-k="${k}" aria-label="${k}" style="background:linear-gradient(135deg,${v[0]},${v[1]})"></button>`).join('');
+const urdu=s=>/[؀-ۿ]/.test(s);
+function chips(){$('q').innerHTML=Q.map(([e,u])=>`<button class="chip${S.q.has(e)?' on':''}" data-e="${e}">${S.q.has(e)?'✓ ':''}${e}<span>${u}</span></button>`).join('');
+  document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.k===S.th));}
+function rr(X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r);}
+function star(cx,cy,R,r,fill){x.beginPath();for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,d=i%2?r:R;x.lineTo(cx+Math.cos(a)*d,cy+Math.sin(a)*d);}x.closePath();x.fillStyle=fill;x.fill();}
+function sunLogo(cx,cy,c){x.save();x.strokeStyle="#ffb300";x.lineWidth=7;x.lineCap="round";for(let i=0;i<12;i++){const a=i*Math.PI/6;x.beginPath();x.moveTo(cx+Math.cos(a)*38,cy+Math.sin(a)*38);x.lineTo(cx+Math.cos(a)*52,cy+Math.sin(a)*52);x.stroke();}
+  x.beginPath();x.arc(cx,cy,30,0,7);x.fillStyle="#ffc928";x.fill();x.fillStyle=c;x.font="800 22px 'Baloo 2'";x.textAlign="center";x.textBaseline="middle";x.fillText("ATSS",cx,cy+2);x.restore();}
+const F={play:["Baloo 2",800],bold:["Poppins",800],style:["Lobster",400]};
+const fnt=(k,z)=>`${F[k][1]} ${z}px '${F[k][0]}'`,uf=z=>$('hf').value==="style"?`400 ${z}px Gulzar`:`700 ${z}px 'Noto Nastaliq Urdu'`;
+const mix=h=>{const n=parseInt(h.slice(1),16),f=v=>Math.round(v+(255-v)*.42);return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`;};
+function shape(px,py,P,d){const cx=W/2,cy=py+P/2,R=P/2+d,f=$('fr').value;x.beginPath();
+  if(f==="circle")x.arc(cx,cy,R,0,7);
+  else if(f==="flower"){x.arc(cx,cy,R*.88,0,7);for(let i=0;i<16;i++){const t=i*Math.PI/8,ux=cx+Math.cos(t)*R*.86,uy=cy+Math.sin(t)*R*.86;x.moveTo(ux+R*.16,uy);x.arc(ux,uy,R*.16,0,7);}}
+  else if(f==="arch")x.roundRect(px-d,py-d,P+2*d,P+2*d,[R,R,40+d,40+d]);
+  else x.roundRect(px-d,py-d,P+2*d,P+2*d,44+d);}
+function pattern(k,acc,rnd){x.save();
+  if(k==="rays"){x.translate(W/2,560);x.fillStyle="rgba(255,255,255,.08)";for(let i=0;i<18;i++){x.rotate(Math.PI/9);x.beginPath();x.moveTo(0,0);x.lineTo(-90,-1100);x.lineTo(90,-1100);x.fill();}}
+  else if(k==="dots"){x.fillStyle="rgba(255,255,255,.17)";for(let yy=20,r=0;yy<H;yy+=54,r++)for(let xx=r%2?47:20;xx<W;xx+=54){x.beginPath();x.arc(xx,yy,9,0,7);x.fill();}}
+  else if(k==="stripes"){x.strokeStyle="rgba(255,255,255,.12)";x.lineWidth=28;for(let i=-H;i<W;i+=80){x.beginPath();x.moveTo(i,0);x.lineTo(i+H,H);x.stroke();}}
+  else if(k==="note"){x.strokeStyle="rgba(255,255,255,.24)";x.lineWidth=3;for(let yy=40;yy<H;yy+=46){x.beginPath();x.moveTo(0,yy);x.lineTo(W,yy);x.stroke();}
+    x.strokeStyle="rgba(255,110,110,.6)";x.lineWidth=4;x.beginPath();x.moveTo(60,0);x.lineTo(60,H);x.moveTo(W-60,0);x.lineTo(W-60,H);x.stroke();}
+  else if(k==="chalk"){const g=x.createRadialGradient(W/2,H/2,100,W/2,H/2,900);g.addColorStop(0,"#2f5d4a");g.addColorStop(1,"#1b3a2e");x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.strokeStyle="rgba(255,255,255,.08)";x.lineWidth=2;for(let i=0;i<60;i++){const xx=rnd()*W,yy=rnd()*H;x.beginPath();x.moveTo(xx,yy);x.lineTo(xx+40+rnd()*60,yy+rnd()*10-5);x.stroke();}
+    x.strokeStyle="#8d5a2b";x.lineWidth=26;x.strokeRect(13,13,W-26,H-26);x.strokeStyle="#6d4320";x.lineWidth=4;x.strokeRect(26,26,W-52,H-52);}
+  else if(k==="confetti"){const cs=["#fff",acc,"#ff6b9a","#7cf2c1","#ffe66d"];x.globalAlpha=.6;for(let i=0;i<120;i++){x.save();x.translate(rnd()*W,rnd()*H);x.rotate(rnd()*3);x.fillStyle=cs[i%5];
+    if(i%2)x.fillRect(-9,-4,18,8);else{x.beginPath();x.arc(0,0,6,0,7);x.fill();}x.restore();}}
+  x.restore();}
+function sh(b){x.shadowColor="rgba(0,0,0,.22)";x.shadowBlur=b;}
+function face(X,Y,s){x.shadowBlur=0;x.fillStyle="#2b2b2b";[-1,1].forEach(d=>{x.beginPath();x.arc(X+d*s,Y,s*.34,0,7);x.fill();});x.fillStyle="#fff";[-1,1].forEach(d=>{x.beginPath();x.arc(X+d*s+s*.1,Y-s*.12,s*.12,0,7);x.fill();});
+  x.fillStyle="rgba(255,105,135,.6)";[-1,1].forEach(d=>{x.beginPath();x.ellipse(X+d*s*1.7,Y+s*.55,s*.38,s*.22,0,0,7);x.fill();});
+  x.strokeStyle="#2b2b2b";x.lineWidth=s*.2;x.lineCap="round";x.beginPath();x.arc(X,Y+s*.3,s*.55,.15*Math.PI,.85*Math.PI);x.stroke();}
+function pencil(X,Y,r,c){x.save();x.translate(X,Y);x.rotate(r);sh(10);x.fillStyle=c;rr(-90,-17,150,34,6);x.fill();x.shadowBlur=0;x.fillStyle="rgba(255,255,255,.35)";x.fillRect(-88,-15,146,9);
+  x.fillStyle="#f4c27a";x.beginPath();x.moveTo(60,-17);x.lineTo(102,0);x.lineTo(60,17);x.fill();x.fillStyle="#333";x.beginPath();x.moveTo(89,-5);x.lineTo(102,0);x.lineTo(89,5);x.fill();
+  x.fillStyle="#ff8fa3";rr(-114,-17,26,34,8);x.fill();x.fillStyle="#cfd3da";x.fillRect(-92,-17,12,34);x.restore();}
+function openBook(X,Y,r,c){x.save();x.translate(X,Y);x.rotate(r);sh(12);x.fillStyle=c;rr(-94,-60,188,124,14);x.fill();x.shadowBlur=0;x.fillStyle="#fff";
+  x.beginPath();x.moveTo(0,-42);x.quadraticCurveTo(-40,-64,-86,-50);x.lineTo(-86,50);x.quadraticCurveTo(-40,38,0,56);x.quadraticCurveTo(40,38,86,50);x.lineTo(86,-50);x.quadraticCurveTo(40,-64,0,-42);x.fill();
+  x.strokeStyle="#c9d4e6";x.lineWidth=3;for(let i=0;i<4;i++){x.beginPath();x.moveTo(-72,-24+i*16);x.lineTo(-16,-22+i*16);x.moveTo(16,-22+i*16);x.lineTo(72,-24+i*16);x.stroke();}
+  x.beginPath();x.moveTo(0,-42);x.lineTo(0,56);x.stroke();x.restore();}
+function books(X,Y,r){x.save();x.translate(X,Y);x.rotate(r);[["#e53935",150],["#1e88e5",134],["#43a047",156]].forEach(([c,w],i)=>{const y=-i*38;sh(8);x.fillStyle=c;rr(-w/2,y-36,w,36,7);x.fill();x.shadowBlur=0;
+  x.fillStyle="#fff";x.fillRect(w/2-14,y-31,8,26);x.fillStyle="rgba(255,255,255,.55)";x.fillRect(-w/2+12,y-22,w-40,6);});face(0,-96,10);x.restore();}
+function block(X,Y,r,c,L){x.save();x.translate(X,Y);x.rotate(r);sh(10);x.fillStyle=c;rr(-38,-38,76,76,14);x.fill();x.shadowBlur=0;x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=4;rr(-29,-29,58,58,10);x.stroke();
+  x.fillStyle="#fff";x.font="800 48px 'Baloo 2'";x.textAlign="center";x.fillText(L,0,17);x.restore();}
+function apple(X,Y){x.save();sh(10);x.fillStyle="#e53935";x.beginPath();x.arc(X-20,Y,40,0,7);x.arc(X+20,Y,40,0,7);x.fill();x.shadowBlur=0;x.fillStyle="#6d4c41";x.fillRect(X-3,Y-58,7,22);
+  x.fillStyle="#43a047";x.beginPath();x.ellipse(X+18,Y-50,20,10,-.5,0,7);x.fill();x.fillStyle="rgba(255,255,255,.35)";x.beginPath();x.ellipse(X-38,Y-14,9,17,.4,0,7);x.fill();face(X,Y+4,13);x.restore();}
+function cloud(X,Y){x.save();sh(12);x.fillStyle="#fff";x.beginPath();[[0,0,42],[-46,14,30],[46,14,32],[-20,24,30],[22,24,30]].forEach(([a,b,r])=>{x.moveTo(X+a+r,Y+b);x.arc(X+a,Y+b,r,0,7);});x.fill();face(X,Y+10,11);x.restore();}
+function sunny(X,Y){x.save();x.fillStyle="#ffb300";for(let i=0;i<10;i++){x.save();x.translate(X,Y);x.rotate(i*Math.PI/5);rr(-8,-76,16,26,8);x.fill();x.restore();}
+  sh(10);x.fillStyle="#ffd54f";x.beginPath();x.arc(X,Y,46,0,7);x.fill();face(X,Y+4,14);x.restore();}
+function ruler(X,Y,r){x.save();x.translate(X,Y);x.rotate(r);sh(8);x.fillStyle="#ffca28";rr(-95,-20,190,40,6);x.fill();x.shadowBlur=0;x.strokeStyle="#8d6e00";x.lineWidth=3;
+  for(let i=0;i<11;i++){const p=-85+i*17;x.beginPath();x.moveTo(p,-20);x.lineTo(p,i%2?-10:-2);x.stroke();}x.restore();}
+function doodles(){cloud(118,335);pencil(120,505,-1.25,"#ffb300");openBook(128,672,-.18,"#e53935");block(90,820,-.15,"#1e88e5","A");block(166,850,.14,"#43a047","B");apple(118,990);
+  sunny(962,335);books(965,585,.06);pencil(958,730,1.9,"#e53935");ruler(962,875,-.5);block(960,1000,.1,"#ff7043","C");}
+function draw(){
+  const [a,b,acc]=S.custom?[S.custom,mix(S.custom),"#ffc928"]:TH[S.th];x.clearRect(0,0,W,H);x.filter="none";
+  let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,W,H);
+  let s=7;const rnd=()=>(s=(s*9301+49297)%233280)/233280;pattern($('bg').value,acc,rnd);
+  for(let i=0;i<16;i++){const px=rnd()*W,py=rnd()*H,r=5+rnd()*9;if(py>250&&py<1000&&px>170&&px<910)continue;star(px,py,r,r*.45,i%3?"rgba(255,255,255,.5)":acc);}
+  doodles();
+  // header
+  rr(28,24,W-56,200,42);x.fillStyle="#fff";sh(26);x.fill();x.shadowBlur=0;x.lineWidth=7;x.strokeStyle=acc;x.stroke();
+  if(S.logo){const L=S.logo,k=Math.min(160/L.width,160/L.height);x.drawImage(L,128-L.width*k/2,124-L.height*k/2,L.width*k,L.height*k);}else{x.save();x.translate(128,124);x.scale(1.4,1.4);sunLogo(0,0,a);x.restore();}
+  x.textAlign="center";x.textBaseline="alphabetic";const hk=+$('hs').value;x.fillStyle=a;x.font=fnt($('hf').value,Math.round(58*hk));x.fillText("Al-Tarbiyyah School System",632,44+60*hk,790);
+  x.fillStyle="#0f8a45";x.font=uf(Math.round(46*hk));x.fillText("التربیہ سکول سسٹم",632,44+140*hk,790);
+  // title
+  const t=$('ttl').value;x.textAlign="center";x.fillStyle="#fff";x.shadowColor="rgba(0,0,0,.25)";x.shadowBlur=14;
+  x.font=urdu(t)?uf(64):fnt($('hf').value,78);x.fillText(t,W/2,306,640);x.shadowBlur=0;
+  // photo
+  const P=590,px=(W-P)/2,py=340;
+  shape(px,py,P,16);x.fillStyle=$('c2').value;x.shadowColor="rgba(0,0,0,.3)";x.shadowBlur=40;x.shadowOffsetY=14;x.fill();x.shadowBlur=0;x.shadowOffsetY=0;
+  x.save();shape(px,py,P,0);x.clip();
+  if(S.img){const I=S.img,z=+$('zoom').value,k=Math.max(P/I.width,P/I.height)*z,w=I.width*k,h=I.height*k,oy=+$('oy').value,l=+$('lit').value;
+    x.filter=`brightness(${l}) contrast(1.08) saturate(1.22)`;x.drawImage(I,px+(P-w)/2,py+(P-h)/2+oy*(h-P)/2,w,h);x.filter="none";
+    let v=x.createRadialGradient(W/2,py+P/2,P*.35,W/2,py+P/2,P*.75);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.22)");x.fillStyle=v;x.fillRect(px,py,P,P);}
+  else{x.fillStyle="#eef4ff";x.fillRect(px,py,P,P);x.fillStyle="#c5d6f2";x.beginPath();x.arc(W/2,py+250,120,0,7);x.fill();x.beginPath();x.ellipse(W/2,py+P+40,230,260,0,0,7);x.fill();
+    x.fillStyle=a;x.font="700 34px 'Noto Nastaliq Urdu'";x.fillText("یہاں بچے کی تصویر آئے گی",W/2,py+P/2+10);}
+  x.restore();
+  star(px+P-10,py+20,70,30,acc);x.lineWidth=6;x.strokeStyle="#fff";x.stroke();
+  // name + class
+  let y=py+P+32;const nm=$('nm').value.trim();
+  if(nm){x.font=urdu(nm)?uf(48):fnt($('nf').value,58);const w=Math.min(x.measureText(nm).width+110,W-100);
+    rr((W-w)/2,y,w,92,46);x.fillStyle="#fff";x.shadowColor="rgba(0,0,0,.2)";x.shadowBlur=16;x.fill();x.shadowBlur=0;x.fillStyle=a;x.fillText(nm,W/2,y+(urdu(nm)?66:68),W-160);y+=106;}
+  const cl=[$('cls').value+($('sec').value?(" - "+$('sec').value):""),$('cmp').value].filter(Boolean).join("  •  ");
+  if(cl.trim()){x.fillStyle="#fff";x.font="600 36px Poppins";x.fillText(cl,W/2,y+34);y+=58;}
+  // badges
+  const bs=[...S.q].slice(0,6);x.font="600 32px Poppins";const rows=[[]];let rw=0;
+  bs.forEach(e=>{const w=x.measureText(e).width+92;if(rw+w>W-80&&rows.at(-1).length){rows.push([]);rw=0;}rows.at(-1).push([e,w]);rw+=w+16;});
+  const top=Math.max(y+8,1000),gap=rows.length>1?74:0,start=Math.min(top,1184-gap);
+  rows.forEach((r,i)=>{const tw=r.reduce((s,[,w])=>s+w+16,-16);let cx=(W-tw)/2,cy=start+i*74;
+    r.forEach(([e,w])=>{rr(cx,cy,w,60,30);x.fillStyle="rgba(255,255,255,.95)";x.fill();star(cx+34,cy+30,17,7.5,acc==="#0b5ed7"?acc:"#f2a900");x.fillStyle=a;x.textAlign="left";x.fillText(e,cx+60,cy+41);cx+=w+16;});});
+  const by=H-100;x.fillStyle=acc;
+  [-1,1].forEach(d=>{const e=W/2+d*400;x.beginPath();x.moveTo(W/2+d*330,by+14);x.lineTo(e+d*50,by+14);x.lineTo(e+d*16,by+48);x.lineTo(e+d*50,by+82);x.lineTo(W/2+d*330,by+82);x.fill();});
+  rr(W/2-380,by,760,90,45);x.fillStyle="#fff";sh(20);x.fill();x.shadowBlur=0;x.lineWidth=6;x.strokeStyle=acc;x.stroke();
+  star(W/2-330,by+45,22,10,acc);star(W/2+330,by+45,22,10,acc);
+  x.textAlign="center";x.fillStyle=a;x.font=uf(46);x.fillText("ہر بچہ مستقبل کا ستارہ",W/2,by+60,580);
+  $('out').src=C.toDataURL("image/jpeg",.9);caption();}
+function caption(){const nm=$('nm').value.trim(),c=[$('cls').value+($('sec').value?" - "+$('sec').value:""),$('cmp').value].filter(Boolean).join(", "),t=$('ttl').value,bs=[...S.q].slice(0,6);
+  const en=`🌟 ${urdu(t)?"Star of the Day":t} 🌟\n\n${nm?`Meet ${nm}`:"Meet our little star"}${c?` (${c})`:""} — we are so proud of you!\n${bs.map(e=>"✅ "+e).join("\n")}\n\nKeep shining! 💙`;
+  const ur=`ماشاءاللہ! ${nm?nm:"ہمارے ننھے ستارے"} پر ہمیں فخر ہے۔\n${bs.map(e=>"✅ "+Q.find(q=>q[0]===e)[1]).join("\n")}\nہر بچہ مستقبل کا ستارہ ⭐`;
+  $('cap').value=`${en}\n\n${ur}\n\n#ATSS #AlTarbiyyahSchoolSystem #Haripur #ProudMoment`;}
+let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(draw,120);};
+const load=(f,cb)=>{if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>cb(i,r.result);i.src=r.result;};r.readAsDataURL(f);};
+let st,fm="environment";
+const stop=()=>{if(st)st.getTracks().forEach(t=>t.stop());st=null;$('camv').hidden=true;};
+async function openCam(){try{if(!navigator.mediaDevices)throw 0;if(st)st.getTracks().forEach(t=>t.stop());
+  st=await navigator.mediaDevices.getUserMedia({video:{facingMode:fm,width:{ideal:1920},height:{ideal:1920}},audio:false});$('vid').srcObject=st;$('camv').hidden=false;$('cmsg').textContent="";}
+  catch(_){stop();$('cmsg').textContent="اس ونڈو میں سیدھا کیمرہ بند ہے — کھلنے والی ونڈو میں کیمرے کا آئیکن دبائیں";$('cam').click();}}
+$('camBtn').onclick=openCam;$('cx').onclick=stop;$('flip').onclick=()=>{fm=fm==="environment"?"user":"environment";openCam();};
+$('snap').onclick=()=>{const v=$('vid'),t=document.createElement('canvas');t.width=v.videoWidth;t.height=v.videoHeight;t.getContext('2d').drawImage(v,0,0);
+  const i=new Image();i.onload=()=>{S.img=i;$('zoom').value=1;draw();};i.src=t.toDataURL('image/jpeg',.92);stop();};
+['cam','gal'].forEach(id=>$(id).onchange=e=>load(e.target.files[0],i=>{S.img=i;$('zoom').value=1;draw();}));
+$('lg').onchange=e=>load(e.target.files[0],(i,d)=>{S.logo=i;try{localStorage.setItem('atssLogo',d)}catch(_){ }draw();});
+$('c1').addEventListener('input',e=>{S.custom=e.target.value;document.querySelectorAll('.sw').forEach(b=>b.classList.remove('on'));later();});
+['zoom','oy','lit','nm','cls','sec','cmp','ttl','hf','nf','bg','fr','c2','hs'].forEach(id=>$(id).addEventListener('input',later));
+$('q').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.e;
+  if(S.q.has(k))S.q.delete(k);else if(S.q.size<6)S.q.add(k);else{$('msg').textContent="زیادہ سے زیادہ ۶ خوبیاں چن سکتے ہیں";return;}$('msg').textContent="";chips();draw();};
+$('th').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;S.th=b.dataset.k;S.custom=null;$('c1').value=TH[S.th][0];chips();draw();};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('cap').value);$('msg').textContent="کیپشن کاپی ہو گیا ✓";}catch(_){$('cap').select();$('msg').textContent="کیپشن منتخب ہے، اب کاپی کر لیں";}};
+try{const d=localStorage.getItem('atssLogo');if(d){const i=new Image();i.onload=()=>{S.logo=i;draw();};i.src=d;}}catch(_){}
+const steps=[...document.querySelectorAll('.step')],TL=["📷 تصویر","معلومات","خوبیاں","ڈیزائن","محفوظ / شیئر"];
+$('tabs').innerHTML=TL.map((t,i)=>`<button class="tab" role="tab" data-i="${i}">${t}</button>`).join('');
+function go(i,sc){steps.forEach((s,j)=>s.classList.toggle('on',j===i));[...$('tabs').children].forEach((t,j)=>{t.classList.toggle('on',j===i);t.setAttribute('aria-selected',j===i);});
+  if(sc){$('tabs').children[i].scrollIntoView({block:'nearest',inline:'center'});}}
+steps.forEach((s,i)=>{if(i<steps.length-1){const b=document.createElement('button');b.className='btn g nx';b.textContent='آگے ←';b.onclick=()=>go(i+1,1);s.appendChild(b);}});
+$('tabs').onclick=e=>{const t=e.target.closest('.tab');if(t)go(+t.dataset.i,1);};go(0);
+chips();
+Promise.all(["800 78px 'Baloo 2'","700 34px 'Noto Nastaliq Urdu'","700 44px Poppins","600 32px Poppins","800 58px Poppins","400 58px Lobster","400 46px Gulzar"].map(f=>document.fonts.load(f).catch(()=>{}))).then(draw);
+draw();
+const fname=()=>`ATSS-${($('nm').value.trim()||'star').replace(/\s+/g,'-')}.jpg`;
+if(!window.claude){$('save').hidden=false;$('save').onclick=()=>C.toBlob(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fname();document.body.appendChild(a);a.click();a.remove();$('msg').textContent="تصویر محفوظ ہو گئی ✓";},"image/jpeg",.92);
+  if(navigator.canShare){$('share').hidden=false;$('share').onclick=()=>C.toBlob(async bl=>{const f=new File([bl],fname(),{type:"image/jpeg"});
+    try{await navigator.clipboard.writeText($('cap').value);}catch(_){}
+    try{if(!navigator.canShare({files:[f]}))throw 0;await navigator.share({files:[f],text:$('cap').value});$('msg').textContent="کیپشن بھی کاپی ہو گیا ہے — پوسٹ میں پیسٹ کر دیں";}catch(e){if(e&&e.name!=="AbortError")$('msg').textContent="شیئر نہیں ہو سکا، تصویر محفوظ کر کے گیلری سے شیئر کریں";}},"image/jpeg",.92);}}
+(async()=>{try{const dl=window.claude&&await window.claude.use("downloads");if(!dl)return;$('save').hidden=false;
+  $('save').onclick=()=>C.toBlob(async bl=>{try{await dl.save({filename:`ATSS-${($('nm').value.trim()||'star').replace(/\s+/g,'-')}.jpg`,data:bl});$('msg').textContent="تصویر محفوظ ہو گئی ✓";}catch(_){$('msg').textContent="محفوظ نہیں ہوئی، تصویر کو دبا کر رکھیں";}},"image/jpeg",.92);}catch(_){}})();
+}
+</script>
+</body>
+</html>
