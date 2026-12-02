@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -15,7 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f3f7ff,#0b1222);--card:light-dark(#fff,#141d33);--ink:light-dark(#10213f,#e9f0ff);--mut:light-dark(#5a6a88,#9fb0d0);--line:light-dark(#d9e3f5,#26324f);--blue:#0b5ed7;--green:#0f8a45;--sun:#ffc928}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/2 "Noto Nastaliq Urdu","Poppins",serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,sans-serif;overflow-x:clip}
 header{background:var(--blue);color:#fff;padding:10px max(4vw,16px);display:flex;align-items:center;gap:12px}
 header h1{font-size:24px;margin:0;line-height:2.1}
 header small{font-family:Poppins,sans-serif;opacity:.85;font-size:13px;line-height:1.3;display:block}
@@ -24,10 +24,11 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;max
 .pv img{width:100%;display:block;border-radius:16px;box-shadow:0 10px 30px #0b5ed733;background:#ddd;aspect-ratio:4/5}
 .hint{font-size:13px;color:var(--mut);text-align:center;margin:4px 0 0}
 .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px 16px;margin-bottom:14px}
-.step h2{font-size:19px;margin:0 0 4px;color:var(--blue);line-height:2.2}
+.step h2{font-size:19px;margin:0 0 4px;color:var(--blue);line-height:1.6}
 :root[data-theme=dark] .step h2{color:#7fb2ff}
 .opt{font-size:13px;color:var(--mut);font-weight:400}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:0;font:inherit;font-size:16px;cursor:pointer;background:var(--blue);color:#fff;line-height:1}
+a.btn{text-decoration:none}
 .btn.g{background:var(--green)}.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
@@ -47,7 +48,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .chip.on{background:var(--green);border-color:var(--green);color:#fff}.chip.on span{color:#e5ffe9}
 .sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer}
 .sw.on{border-color:var(--ink)}
-textarea{width:100%;min-height:190px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:15px/1.9 "Noto Nastaliq Urdu",Poppins;padding:10px}
+textarea{width:100%;min-height:190px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:15px/1.6 Poppins,sans-serif;padding:10px}
 .msg{font-size:14px;color:var(--green);min-height:24px}
 .camv{position:fixed;inset:0;background:#000;z-index:9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:12px}.camv[hidden]{display:none}.camv video{max-width:100%;max-height:78vh;border-radius:14px}.camv .btn.o{color:#fff;border-color:#ffffff88}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.pv{position:static}.pv img{width:auto;max-width:100%;max-height:55vh;margin:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -57,65 +58,68 @@ textarea{width:100%;min-height:190px;border-radius:12px;border:1.5px solid var(-
 <body>
 <header>
   <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="10" fill="#ffc928"/><g stroke="#ffc928" stroke-width="3" stroke-linecap="round"><path d="M22 3v6M22 35v6M3 22h6M35 22h6M8.5 8.5l4 4M31.5 31.5l4 4M8.5 35.5l4-4M31.5 12.5l4-4"/></g></svg>
-  <div><h1>اسٹار پوسٹ بنائیں</h1><small>Al-Tarbiyyah School System</small></div>
+  <div><h1>Star Post Maker</h1><small>Al-Tarbiyyah School System</small></div>
 </header>
 <main>
   <section class="pv">
     <img id="out" alt="Student post preview">
-    <p class="hint">موبائل پر تصویر کو دبا کر رکھیں تو بھی محفوظ ہو جائے گی</p>
+    <p class="hint">Tip: you can also long-press the picture to save it</p>
   </section>
   <section>
     <nav class="tabs" id="tabs" role="tablist"></nav>
     <div class="step">
-      <h2>۱۔ بچے کی تصویر</h2>
+      <h2>1. Student Photo</h2>
       <div class="row">
-        <button class="btn" id="camBtn">📷 کیمرہ کھولیں</button><input id="cam" type="file" accept="image/*" capture="environment" hidden>
-        <label class="btn o"><input id="gal" type="file" accept="image/*" hidden>گیلری سے</label>
+        <button class="btn" id="camBtn">📷 Open Camera</button><input id="cam" type="file" accept="image/*" capture="environment" hidden>
+        <label class="btn o"><input id="gal" type="file" accept="image/*" hidden>From Gallery</label>
       </div>
       <p class="msg" id="cmsg"></p>
       <div class="grid" style="margin-top:8px">
-        <label class="f">زوم<input id="zoom" type="range" min="1" max="2.5" step=".05" value="1"></label>
-        <label class="f">اوپر / نیچے<input id="oy" type="range" min="-1" max="1" step=".05" value="-.2"></label>
-        <label class="f">روشنی<input id="lit" type="range" min=".8" max="1.4" step=".02" value="1.08"></label>
+        <label class="f">Zoom<input id="zoom" type="range" min="1" max="2.5" step=".05" value="1"></label>
+        <label class="f">Move Up/Down<input id="oy" type="range" min="-1" max="1" step=".05" value="-.2"></label>
+        <label class="f">Brightness<input id="lit" type="range" min=".8" max="1.4" step=".02" value="1.08"></label>
       </div>
+      <div class="row" style="margin-top:10px"><button class="btn o" id="rb">✂ Remove Background</button></div>
+      <div id="pbw" hidden><p class="f" style="margin:8px 0 4px">New background for the photo:</p><div class="row" id="pb"></div>
+        <label class="f" style="margin-top:8px">Custom colour<input id="pbc" type="color" value="#ffffff"></label></div>
     </div>
     <div class="step">
-      <h2>۲۔ معلومات <span class="opt">(سب اختیاری)</span></h2>
-      <label class="f">بچے کا نام<input id="nm" type="text" placeholder="e.g. Ali Hassan" autocomplete="off"></label>
+      <h2>2. Details <span class="opt">(all optional)</span></h2>
+      <label class="f">Student Name<input id="nm" type="text" placeholder="e.g. Ali Hassan" autocomplete="off"></label>
       <div class="grid">
-        <label class="f">کلاس<select id="cls"></select></label>
-        <label class="f">سیکشن<select id="sec"><option value="">—</option><option>A</option><option>B</option><option>C</option></select></label>
-        <label class="f">کیمپس<select id="cmp"><option value="">—</option><option>Girls Campus</option><option>Boys Campus</option><option>Montessori</option></select></label>
+        <label class="f">Class<select id="cls"></select></label>
+        <label class="f">Section<select id="sec"><option value="">—</option><option>A</option><option>B</option><option>C</option></select></label>
+        <label class="f">Campus<select id="cmp"><option value="">—</option><option>Girls Campus</option><option>Boys Campus</option><option>Montessori</option></select></label>
       </div>
     </div>
     <div class="step">
-      <h2>۳۔ خوبیاں چنیں <span class="opt">(زیادہ سے زیادہ ۶)</span></h2>
+      <h2>3. Qualities <span class="opt">(up to 6)</span></h2>
       <div class="chips" id="q"></div>
     </div>
     <div class="step">
-      <h2>۴۔ ڈیزائن</h2>
-      <label class="f">عنوان<select id="ttl"></select></label>
+      <h2>4. Design</h2>
+      <label class="f">Title<select id="ttl"></select></label>
       <div class="grid">
-        <label class="f">اسکول نام و عنوان کی لکھائی<select id="hf"><option value="bold">Bold</option><option value="play">Playful</option><option value="style">Stylish</option></select></label>
-        <label class="f">بچے کے نام کی لکھائی<select id="nf"><option value="play">Playful</option><option value="bold">Bold</option><option value="style">Stylish</option></select></label>
-        <label class="f">بیک گراؤنڈ<select id="bg"><option value="rays">Sun Rays</option><option value="dots">Polka Dots</option><option value="stripes">Stripes</option><option value="note">Notebook</option><option value="chalk">Chalkboard</option><option value="confetti">Confetti</option></select></label>
-        <label class="f">تصویر کا فریم<select id="fr"><option value="round">Rounded</option><option value="circle">Circle</option><option value="flower">Flower</option><option value="arch">Arch</option></select></label>
-        <label class="f">اسکول نام کا سائز<input id="hs" type="range" min=".8" max="1.15" step=".01" value="1"></label>
-        <label class="f">اپنا رنگ<input id="c1" type="color" value="#0b5ed7"></label>
-        <label class="f">فریم کا رنگ<input id="c2" type="color" value="#ffffff"></label>
+        <label class="f">School Name &amp; Title Font<select id="hf"><option value="bold">Bold</option><option value="play">Playful</option><option value="style">Stylish</option></select></label>
+        <label class="f">Student Name Font<select id="nf"><option value="play">Playful</option><option value="bold">Bold</option><option value="style">Stylish</option></select></label>
+        <label class="f">Background<select id="bg"><option value="rays">Sun Rays</option><option value="dots">Polka Dots</option><option value="stripes">Stripes</option><option value="note">Notebook</option><option value="chalk">Chalkboard</option><option value="confetti">Confetti</option></select></label>
+        <label class="f">Photo Frame<select id="fr"><option value="round">Rounded</option><option value="circle">Circle</option><option value="flower">Flower</option><option value="arch">Arch</option></select></label>
+        <label class="f">School Name Size<input id="hs" type="range" min=".8" max="1.15" step=".01" value="1"></label>
+        <label class="f">Your Colour<input id="c1" type="color" value="#0b5ed7"></label>
+        <label class="f">Frame Colour<input id="c2" type="color" value="#ffffff"></label>
       </div>
-      <p class="f" style="margin:8px 0 0">تیار رنگ:</p>
+      <p class="f" style="margin:8px 0 0">Ready colours:</p>
       <div class="row" id="th"></div>
       <div class="row" style="margin-top:10px">
-        <label class="btn o"><input id="lg" type="file" accept="image/*" hidden>اسکول کا لوگو لگائیں</label>
+        <label class="btn o"><input id="lg" type="file" accept="image/*" hidden>Add School Logo</label>
       </div>
     </div>
     <div class="step">
-      <h2>۵۔ محفوظ کریں اور شیئر کریں</h2>
+      <h2>5. Save &amp; Share</h2>
       <div class="row">
-        <button class="btn g" id="save" hidden>⬇ تصویر محفوظ کریں</button>
-        <button class="btn" id="share" hidden>📤 واٹس ایپ / فیس بک پر شیئر</button>
-        <button class="btn" id="copy">کیپشن کاپی کریں</button>
+        <button class="btn g" id="save" hidden>⬇ Save Picture</button>
+        <a class="btn" id="share" href="https://wa.me/" target="_blank" rel="noopener" style="background:#1fa855">📤 Share on WhatsApp</a>
+        <button class="btn" id="copy">Copy Caption</button>
       </div>
       <p class="msg" id="msg"></p>
       <textarea id="cap" aria-label="Caption"></textarea>
@@ -123,7 +127,7 @@ textarea{width:100%;min-height:190px;border-radius:12px;border:1.5px solid var(-
   </section>
 </main>
 <canvas id="cv" width="1080" height="1350" hidden></canvas>
-<div id="camv" class="camv" hidden><video id="vid" playsinline autoplay muted></video><div class="row"><button class="btn o" id="cx">بند کریں</button><button class="btn g" id="snap">📸 تصویر لیں</button><button class="btn o" id="flip" aria-label="Switch camera">🔄</button></div></div>
+<div id="camv" class="camv" hidden><video id="vid" playsinline autoplay muted></video><div class="row"><button class="btn o" id="cx">Close</button><button class="btn g" id="snap">📸 Capture</button><button class="btn o" id="flip" aria-label="Switch camera">🔄</button></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -137,7 +141,7 @@ $('cls').innerHTML=cls.map(c=>`<option value="${c}">${c||'—'}</option>`).join(
 $('ttl').innerHTML=T.map(t=>`<option>${t}</option>`).join('');
 $('th').innerHTML=Object.entries(TH).map(([k,v])=>`<button class="sw" data-k="${k}" aria-label="${k}" style="background:linear-gradient(135deg,${v[0]},${v[1]})"></button>`).join('');
 const urdu=s=>/[؀-ۿ]/.test(s);
-function chips(){$('q').innerHTML=Q.map(([e,u])=>`<button class="chip${S.q.has(e)?' on':''}" data-e="${e}">${S.q.has(e)?'✓ ':''}${e}<span>${u}</span></button>`).join('');
+function chips(){$('q').innerHTML=Q.map(([e,u])=>`<button class="chip${S.q.has(e)?' on':''}" data-e="${e}">${S.q.has(e)?'✓ ':''}${e}</button>`).join('');
   document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.k===S.th));}
 function rr(X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r);}
 function star(cx,cy,R,r,fill){x.beginPath();for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,d=i%2?r:R;x.lineTo(cx+Math.cos(a)*d,cy+Math.sin(a)*d);}x.closePath();x.fillStyle=fill;x.fill();}
@@ -163,6 +167,14 @@ function pattern(k,acc,rnd){x.save();
   else if(k==="confetti"){const cs=["#fff",acc,"#ff6b9a","#7cf2c1","#ffe66d"];x.globalAlpha=.6;for(let i=0;i<120;i++){x.save();x.translate(rnd()*W,rnd()*H);x.rotate(rnd()*3);x.fillStyle=cs[i%5];
     if(i%2)x.fillRect(-9,-4,18,8);else{x.beginPath();x.arc(0,0,6,0,7);x.fill();}x.restore();}}
   x.restore();}
+const PB={white:"#ffffff",sky:"#bfe6ff",pink:"#ffd1e3",mint:"#c8f7dc",lemon:"#fff3b0",lavender:"#e3d7ff",rainbow:["#ff9a9e","#fad0c4","#a1c4fd","#c2e9fb"],sunset:["#ffd200","#f7971e"]};
+S.pb="white";
+function pbFill(px,py,P){const v=S.pb==="custom"?S.pbcol:PB[S.pb];if(typeof v==="string")return v;const g=x.createLinearGradient(px,py,px+P,py+P);v.forEach((c,i)=>g.addColorStop(i/(v.length-1),c));return g;}
+function pbs(){$('pb').innerHTML=Object.entries(PB).map(([k,v])=>`<button class="sw${S.pb===k?' on':''}" data-p="${k}" aria-label="${k}" style="box-shadow:0 0 0 1px #0003;background:${typeof v==="string"?v:"linear-gradient(135deg,"+v.join(",")+")"}"></button>`).join('');}
+const SEG="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/";let segP;
+function loadSeg(){return segP||(segP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=SEG+"selfie_segmentation.js";
+  sc.onload=()=>{try{const sg=new SelfieSegmentation({locateFile:f=>SEG+f});sg.setOptions({modelSelection:0});ok(sg);}catch(e){no(e);}};sc.onerror=no;document.head.appendChild(sc);}));}
+function upd(){$('pbw').hidden=!S.rm;$('rb').textContent=S.rm?"↩ Restore Original Background":"✂ Remove Background";pbs();draw();}
 function sh(b){x.shadowColor="rgba(0,0,0,.22)";x.shadowBlur=b;}
 function face(X,Y,s){x.shadowBlur=0;x.fillStyle="#2b2b2b";[-1,1].forEach(d=>{x.beginPath();x.arc(X+d*s,Y,s*.34,0,7);x.fill();});x.fillStyle="#fff";[-1,1].forEach(d=>{x.beginPath();x.arc(X+d*s+s*.1,Y-s*.12,s*.12,0,7);x.fill();});
   x.fillStyle="rgba(255,105,135,.6)";[-1,1].forEach(d=>{x.beginPath();x.ellipse(X+d*s*1.7,Y+s*.55,s*.38,s*.22,0,0,7);x.fill();});
@@ -206,10 +218,10 @@ function draw(){
   shape(px,py,P,16);x.fillStyle=$('c2').value;x.shadowColor="rgba(0,0,0,.3)";x.shadowBlur=40;x.shadowOffsetY=14;x.fill();x.shadowBlur=0;x.shadowOffsetY=0;
   x.save();shape(px,py,P,0);x.clip();
   if(S.img){const I=S.img,z=+$('zoom').value,k=Math.max(P/I.width,P/I.height)*z,w=I.width*k,h=I.height*k,oy=+$('oy').value,l=+$('lit').value;
-    x.filter=`brightness(${l}) contrast(1.08) saturate(1.22)`;x.drawImage(I,px+(P-w)/2,py+(P-h)/2+oy*(h-P)/2,w,h);x.filter="none";
+    if(S.rm&&S.cut){x.fillStyle=pbFill(px,py,P);x.fillRect(px,py,P,P);}x.filter=`brightness(${l}) contrast(1.08) saturate(1.22)`;x.drawImage(S.rm&&S.cut?S.cut:I,px+(P-w)/2,py+(P-h)/2+oy*(h-P)/2,w,h);x.filter="none";
     let v=x.createRadialGradient(W/2,py+P/2,P*.35,W/2,py+P/2,P*.75);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.22)");x.fillStyle=v;x.fillRect(px,py,P,P);}
   else{x.fillStyle="#eef4ff";x.fillRect(px,py,P,P);x.fillStyle="#c5d6f2";x.beginPath();x.arc(W/2,py+250,120,0,7);x.fill();x.beginPath();x.ellipse(W/2,py+P+40,230,260,0,0,7);x.fill();
-    x.fillStyle=a;x.font="700 34px 'Noto Nastaliq Urdu'";x.fillText("یہاں بچے کی تصویر آئے گی",W/2,py+P/2+10);}
+    x.fillStyle=a;x.font="700 38px Poppins";x.fillText("Student photo here",W/2,py+P/2+10);}
   x.restore();
   star(px+P-10,py+20,70,30,acc);x.lineWidth=6;x.strokeStyle="#fff";x.stroke();
   // name + class
@@ -231,44 +243,55 @@ function draw(){
   x.textAlign="center";x.fillStyle=a;x.font=uf(46);x.fillText("ہر بچہ مستقبل کا ستارہ",W/2,by+60,580);
   $('out').src=C.toDataURL("image/jpeg",.9);caption();}
 function caption(){const nm=$('nm').value.trim(),c=[$('cls').value+($('sec').value?" - "+$('sec').value:""),$('cmp').value].filter(Boolean).join(", "),t=$('ttl').value,bs=[...S.q].slice(0,6);
-  const en=`🌟 ${urdu(t)?"Star of the Day":t} 🌟\n\n${nm?`Meet ${nm}`:"Meet our little star"}${c?` (${c})`:""} — we are so proud of you!\n${bs.map(e=>"✅ "+e).join("\n")}\n\nKeep shining! 💙`;
+  const en=`🌟 ${urdu(t)?"Star of the Day":t} 🌟\n\n${nm?`Meet ${nm}`:"Meet our little star"}${c?` (${c})`:""} — we are so proud of you!\n${bs.map(e=>"✅ "+e).join("\n")}\n\nKeep shining! 💙\nEvery child is a star of the future ⭐`;
   const ur=`ماشاءاللہ! ${nm?nm:"ہمارے ننھے ستارے"} پر ہمیں فخر ہے۔\n${bs.map(e=>"✅ "+Q.find(q=>q[0]===e)[1]).join("\n")}\nہر بچہ مستقبل کا ستارہ ⭐`;
-  $('cap').value=`${en}\n\n${ur}\n\n#ATSS #AlTarbiyyahSchoolSystem #Haripur #ProudMoment`;}
+  $('cap').value=`${en}\n\n#ATSS #AlTarbiyyahSchoolSystem #Haripur #ProudMoment`;$('share').href="https://wa.me/?text="+encodeURIComponent($('cap').value);}
 let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(draw,120);};
 const load=(f,cb)=>{if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>cb(i,r.result);i.src=r.result;};r.readAsDataURL(f);};
 let st,fm="environment";
 const stop=()=>{if(st)st.getTracks().forEach(t=>t.stop());st=null;$('camv').hidden=true;};
 async function openCam(){try{if(!navigator.mediaDevices)throw 0;if(st)st.getTracks().forEach(t=>t.stop());
   st=await navigator.mediaDevices.getUserMedia({video:{facingMode:fm,width:{ideal:1920},height:{ideal:1920}},audio:false});$('vid').srcObject=st;$('camv').hidden=false;$('cmsg').textContent="";}
-  catch(_){stop();$('cmsg').textContent="اس ونڈو میں سیدھا کیمرہ بند ہے — کھلنے والی ونڈو میں کیمرے کا آئیکن دبائیں";$('cam').click();}}
+  catch(_){stop();$('cmsg').textContent="Live camera is blocked here — tap the camera icon in the window that opens";$('cam').click();}}
 $('camBtn').onclick=openCam;$('cx').onclick=stop;$('flip').onclick=()=>{fm=fm==="environment"?"user":"environment";openCam();};
 $('snap').onclick=()=>{const v=$('vid'),t=document.createElement('canvas');t.width=v.videoWidth;t.height=v.videoHeight;t.getContext('2d').drawImage(v,0,0);
-  const i=new Image();i.onload=()=>{S.img=i;$('zoom').value=1;draw();};i.src=t.toDataURL('image/jpeg',.92);stop();};
-['cam','gal'].forEach(id=>$(id).onchange=e=>load(e.target.files[0],i=>{S.img=i;$('zoom').value=1;draw();}));
+  const i=new Image();i.onload=()=>{S.img=i;S.rm=false;$('zoom').value=1;upd();};i.src=t.toDataURL('image/jpeg',.92);stop();};
+$('rb').onclick=async()=>{if(!S.img){$('cmsg').textContent="Take or choose a photo first";return;}
+  if(S.rm){S.rm=false;upd();return;}if(S.cut&&S.cutOf===S.img){S.rm=true;upd();return;}
+  $('cmsg').textContent="Removing background… (first time takes a few seconds)";$('rb').disabled=true;
+  try{const sg=await loadSeg(),I=S.img,k=Math.min(1,1024/Math.max(I.width,I.height)),t=document.createElement('canvas');t.width=Math.round(I.width*k);t.height=Math.round(I.height*k);t.getContext('2d').drawImage(I,0,0,t.width,t.height);
+    const res=await Promise.race([new Promise(ok=>{sg.onResults(ok);sg.send({image:t});}),new Promise((_,no)=>setTimeout(()=>no(0),30000))]);
+    const c=document.createElement('canvas');c.width=I.width;c.height=I.height;const g=c.getContext('2d');g.filter="blur(2px)";g.drawImage(res.segmentationMask,0,0,c.width,c.height);g.filter="none";
+    g.globalCompositeOperation="source-in";g.drawImage(I,0,0);S.cut=c;S.cutOf=I;S.rm=true;$('cmsg').textContent="Background removed ✓ Choose a new background below";}
+  catch(_){$('cmsg').textContent="Background removal works in the GitHub version of the app, not inside Claude.";}
+  $('rb').disabled=false;upd();};
+$('pb').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;S.pb=b.dataset.p;pbs();draw();};
+$('pbc').addEventListener('input',e=>{S.pb="custom";S.pbcol=e.target.value;pbs();later();});
+['cam','gal'].forEach(id=>$(id).onchange=e=>load(e.target.files[0],i=>{S.img=i;S.rm=false;$('zoom').value=1;upd();}));
 $('lg').onchange=e=>load(e.target.files[0],(i,d)=>{S.logo=i;try{localStorage.setItem('atssLogo',d)}catch(_){ }draw();});
 $('c1').addEventListener('input',e=>{S.custom=e.target.value;document.querySelectorAll('.sw').forEach(b=>b.classList.remove('on'));later();});
 ['zoom','oy','lit','nm','cls','sec','cmp','ttl','hf','nf','bg','fr','c2','hs'].forEach(id=>$(id).addEventListener('input',later));
 $('q').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.e;
-  if(S.q.has(k))S.q.delete(k);else if(S.q.size<6)S.q.add(k);else{$('msg').textContent="زیادہ سے زیادہ ۶ خوبیاں چن سکتے ہیں";return;}$('msg').textContent="";chips();draw();};
+  if(S.q.has(k))S.q.delete(k);else if(S.q.size<6)S.q.add(k);else{$('msg').textContent="You can choose up to 6 qualities";return;}$('msg').textContent="";chips();draw();};
 $('th').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;S.th=b.dataset.k;S.custom=null;$('c1').value=TH[S.th][0];chips();draw();};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('cap').value);$('msg').textContent="کیپشن کاپی ہو گیا ✓";}catch(_){$('cap').select();$('msg').textContent="کیپشن منتخب ہے، اب کاپی کر لیں";}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('cap').value);$('msg').textContent="Caption copied ✓";}catch(_){$('cap').select();$('msg').textContent="Caption selected — copy it now";}};
 try{const d=localStorage.getItem('atssLogo');if(d){const i=new Image();i.onload=()=>{S.logo=i;draw();};i.src=d;}}catch(_){}
-const steps=[...document.querySelectorAll('.step')],TL=["📷 تصویر","معلومات","خوبیاں","ڈیزائن","محفوظ / شیئر"];
+const steps=[...document.querySelectorAll('.step')],TL=["📷 Photo","Details","Qualities","Design","Save & Share"];
 $('tabs').innerHTML=TL.map((t,i)=>`<button class="tab" role="tab" data-i="${i}">${t}</button>`).join('');
 function go(i,sc){steps.forEach((s,j)=>s.classList.toggle('on',j===i));[...$('tabs').children].forEach((t,j)=>{t.classList.toggle('on',j===i);t.setAttribute('aria-selected',j===i);});
   if(sc){$('tabs').children[i].scrollIntoView({block:'nearest',inline:'center'});}}
-steps.forEach((s,i)=>{if(i<steps.length-1){const b=document.createElement('button');b.className='btn g nx';b.textContent='آگے ←';b.onclick=()=>go(i+1,1);s.appendChild(b);}});
+steps.forEach((s,i)=>{if(i<steps.length-1){const b=document.createElement('button');b.className='btn g nx';b.textContent='Next →';b.onclick=()=>go(i+1,1);s.appendChild(b);}});
 $('tabs').onclick=e=>{const t=e.target.closest('.tab');if(t)go(+t.dataset.i,1);};go(0);
 chips();
 Promise.all(["800 78px 'Baloo 2'","700 34px 'Noto Nastaliq Urdu'","700 44px Poppins","600 32px Poppins","800 58px Poppins","400 58px Lobster","400 46px Gulzar"].map(f=>document.fonts.load(f).catch(()=>{}))).then(draw);
 draw();
 const fname=()=>`ATSS-${($('nm').value.trim()||'star').replace(/\s+/g,'-')}.jpg`;
-if(!window.claude){$('save').hidden=false;$('save').onclick=()=>C.toBlob(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fname();document.body.appendChild(a);a.click();a.remove();$('msg').textContent="تصویر محفوظ ہو گئی ✓";},"image/jpeg",.92);
-  if(navigator.canShare){$('share').hidden=false;$('share').onclick=()=>C.toBlob(async bl=>{const f=new File([bl],fname(),{type:"image/jpeg"});
+if(!window.claude){$('save').hidden=false;$('save').onclick=()=>C.toBlob(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fname();document.body.appendChild(a);a.click();a.remove();$('msg').textContent="Picture saved ✓";},"image/jpeg",.92);
+  if(navigator.canShare){$('share').onclick=ev=>{ev.preventDefault();C.toBlob(async bl=>{const f=new File([bl],fname(),{type:"image/jpeg"});
     try{await navigator.clipboard.writeText($('cap').value);}catch(_){}
-    try{if(!navigator.canShare({files:[f]}))throw 0;await navigator.share({files:[f],text:$('cap').value});$('msg').textContent="کیپشن بھی کاپی ہو گیا ہے — پوسٹ میں پیسٹ کر دیں";}catch(e){if(e&&e.name!=="AbortError")$('msg').textContent="شیئر نہیں ہو سکا، تصویر محفوظ کر کے گیلری سے شیئر کریں";}},"image/jpeg",.92);}}
+    try{if(!navigator.canShare({files:[f]}))throw 0;await navigator.share({files:[f],text:$('cap').value});$('msg').textContent="Caption copied too — paste it in your post";}catch(e){if(e&&e.name!=="AbortError")$('msg').textContent="Couldn't share — save the picture and share it from your gallery";}},"image/jpeg",.92);};}}
 (async()=>{try{const dl=window.claude&&await window.claude.use("downloads");if(!dl)return;$('save').hidden=false;
-  $('save').onclick=()=>C.toBlob(async bl=>{try{await dl.save({filename:`ATSS-${($('nm').value.trim()||'star').replace(/\s+/g,'-')}.jpg`,data:bl});$('msg').textContent="تصویر محفوظ ہو گئی ✓";}catch(_){$('msg').textContent="محفوظ نہیں ہوئی، تصویر کو دبا کر رکھیں";}},"image/jpeg",.92);}catch(_){}})();
+  $('save').onclick=()=>C.toBlob(async bl=>{try{await dl.save({filename:`ATSS-${($('nm').value.trim()||'star').replace(/\s+/g,'-')}.jpg`,data:bl});$('msg').textContent="Picture saved ✓";}catch(_){$('msg').textContent="Not saved — long-press the picture instead";}},"image/jpeg",.92);}catch(_){}})();
 }
 </script>
 </body>
