@@ -104,6 +104,7 @@ textarea{width:100%;min-height:190px;border-radius:12px;border:1.5px solid var(-
         <label class="f">Student Name Font<select id="nf"><option value="play">Playful</option><option value="bold">Bold</option><option value="style">Stylish</option></select></label>
         <label class="f">Background<select id="bg"><option value="rays">Sun Rays</option><option value="dots">Polka Dots</option><option value="stripes">Stripes</option><option value="note">Notebook</option><option value="chalk">Chalkboard</option><option value="confetti">Confetti</option></select></label>
         <label class="f">Photo Frame<select id="fr"><option value="round">Rounded</option><option value="circle">Circle</option><option value="flower">Flower</option><option value="arch">Arch</option></select></label>
+        <label class="f">Frame Style<select id="fl"><option value="gold">Gold Shine</option><option value="rainbow">Rainbow</option><option value="stars">Starry</option><option value="candy">Candy Stripes</option><option value="classic">Classic</option></select></label>
         <label class="f">School Name Size<input id="hs" type="range" min=".8" max="1.15" step=".01" value="1"></label>
         <label class="f">Your Colour<input id="c1" type="color" value="#0b5ed7"></label>
         <label class="f">Frame Colour<input id="c2" type="color" value="#ffffff"></label>
@@ -175,6 +176,21 @@ const SEG="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.16754
 function loadSeg(){return segP||(segP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=SEG+"selfie_segmentation.js";
   sc.onload=()=>{try{const sg=new SelfieSegmentation({locateFile:f=>SEG+f});sg.setOptions({modelSelection:0});ok(sg);}catch(e){no(e);}};sc.onerror=no;document.head.appendChild(sc);}));}
 function upd(){$('pbw').hidden=!S.rm;$('rb').textContent=S.rm?"↩ Restore Original Background":"✂ Remove Background";pbs();draw();}
+function ringFill(px,py,P,acc){const L=$('fl').value,c=$('c2').value,cy=py+P/2;
+  if(L==="gold"){const g=x.createLinearGradient(px,py,px+P,py+P);["#fff6c2","#f5c542","#b8860b","#ffe58a","#c9971c"].forEach((v,i)=>g.addColorStop(i/4,v));return g;}
+  if(L==="rainbow"){const st=["#ff5e7e","#ffb34d","#ffe14d","#5ee07a","#4db8ff","#9b6bff","#ff5e7e"],g=x.createConicGradient?x.createConicGradient(0,W/2,cy):x.createLinearGradient(px,py,px+P,py+P);st.forEach((v,i)=>g.addColorStop(i/6,v));return g;}
+  if(L==="candy"){const t=document.createElement('canvas');t.width=t.height=44;const q=t.getContext('2d');q.fillStyle=c;q.fillRect(0,0,44,44);q.strokeStyle=acc;q.lineWidth=13;q.beginPath();q.moveTo(-11,33);q.lineTo(33,-11);q.moveTo(11,55);q.lineTo(55,11);q.stroke();return x.createPattern(t,'repeat');}
+  return c;}
+function frameLook(px,py,P,acc){x.save();shape(px,py,P,36);x.fillStyle="rgba(255,255,255,.3)";x.fill();
+  shape(px,py,P,25);x.fillStyle=ringFill(px,py,P,acc);x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=42;x.shadowOffsetY=14;x.fill();x.restore();}
+function frameDeco(px,py,P,acc){x.save();shape(px,py,P,10);x.lineWidth=5;x.strokeStyle="rgba(255,255,255,.95)";x.setLineDash([16,10]);x.stroke();x.setLineDash([]);
+  const L=$('fl').value,f=$('fr').value,cx=W/2,cy=py+P/2,R=P/2+25;
+  if(L==="stars"||L==="gold"||L==="rainbow"){const n=L==="stars"?16:8;for(let i=0;i<n;i++){const t=i*2*Math.PI/n-Math.PI/2;let k=1;
+    if(f==="round"){k=1/Math.max(Math.abs(Math.cos(t)),Math.abs(Math.sin(t)));if(k>1.3)k=1.25;}
+    star(cx+Math.cos(t)*R*k,cy+Math.sin(t)*R*k,L==="stars"?24:17,L==="stars"?11:7.5,L==="stars"?acc:"#fff");}}
+  star(px+P-4,py+12,70,30,acc);x.lineWidth=6;x.strokeStyle="#fff";x.stroke();
+  x.fillStyle="#ff4f8b";[[-1,0],[1,0]].forEach(([d])=>{x.beginPath();x.ellipse(px+70+d*30,py+P+4,30,17,d*.5,0,7);x.fill();});
+  x.beginPath();x.arc(px+70,py+P+4,13,0,7);x.fillStyle="#ff7aa8";x.fill();x.restore();}
 function sh(b){x.shadowColor="rgba(0,0,0,.22)";x.shadowBlur=b;}
 function face(X,Y,s){x.shadowBlur=0;x.fillStyle="#2b2b2b";[-1,1].forEach(d=>{x.beginPath();x.arc(X+d*s,Y,s*.34,0,7);x.fill();});x.fillStyle="#fff";[-1,1].forEach(d=>{x.beginPath();x.arc(X+d*s+s*.1,Y-s*.12,s*.12,0,7);x.fill();});
   x.fillStyle="rgba(255,105,135,.6)";[-1,1].forEach(d=>{x.beginPath();x.ellipse(X+d*s*1.7,Y+s*.55,s*.38,s*.22,0,0,7);x.fill();});
@@ -215,7 +231,7 @@ function draw(){
   x.font=urdu(t)?uf(64):fnt($('hf').value,78);x.fillText(t,W/2,306,640);x.shadowBlur=0;
   // photo
   const P=590,px=(W-P)/2,py=340;
-  shape(px,py,P,16);x.fillStyle=$('c2').value;x.shadowColor="rgba(0,0,0,.3)";x.shadowBlur=40;x.shadowOffsetY=14;x.fill();x.shadowBlur=0;x.shadowOffsetY=0;
+  frameLook(px,py,P,acc);
   x.save();shape(px,py,P,0);x.clip();
   if(S.img){const I=S.img,z=+$('zoom').value,k=Math.max(P/I.width,P/I.height)*z,w=I.width*k,h=I.height*k,oy=+$('oy').value,l=+$('lit').value;
     if(S.rm&&S.cut){x.fillStyle=pbFill(px,py,P);x.fillRect(px,py,P,P);}x.filter=`brightness(${l}) contrast(1.08) saturate(1.22)`;x.drawImage(S.rm&&S.cut?S.cut:I,px+(P-w)/2,py+(P-h)/2+oy*(h-P)/2,w,h);x.filter="none";
@@ -223,7 +239,7 @@ function draw(){
   else{x.fillStyle="#eef4ff";x.fillRect(px,py,P,P);x.fillStyle="#c5d6f2";x.beginPath();x.arc(W/2,py+250,120,0,7);x.fill();x.beginPath();x.ellipse(W/2,py+P+40,230,260,0,0,7);x.fill();
     x.fillStyle=a;x.font="700 38px Poppins";x.fillText("Student photo here",W/2,py+P/2+10);}
   x.restore();
-  star(px+P-10,py+20,70,30,acc);x.lineWidth=6;x.strokeStyle="#fff";x.stroke();
+  frameDeco(px,py,P,acc);
   // name + class
   let y=py+P+32;const nm=$('nm').value.trim();
   if(nm){x.font=urdu(nm)?uf(48):fnt($('nf').value,58);const w=Math.min(x.measureText(nm).width+110,W-100);
@@ -270,7 +286,7 @@ $('pbc').addEventListener('input',e=>{S.pb="custom";S.pbcol=e.target.value;pbs()
 ['cam','gal'].forEach(id=>$(id).onchange=e=>load(e.target.files[0],i=>{S.img=i;S.rm=false;$('zoom').value=1;upd();}));
 $('lg').onchange=e=>load(e.target.files[0],(i,d)=>{S.logo=i;try{localStorage.setItem('atssLogo',d)}catch(_){ }draw();});
 $('c1').addEventListener('input',e=>{S.custom=e.target.value;document.querySelectorAll('.sw').forEach(b=>b.classList.remove('on'));later();});
-['zoom','oy','lit','nm','cls','sec','cmp','ttl','hf','nf','bg','fr','c2','hs'].forEach(id=>$(id).addEventListener('input',later));
+['zoom','oy','lit','nm','cls','sec','cmp','ttl','hf','nf','bg','fr','c2','hs','fl'].forEach(id=>$(id).addEventListener('input',later));
 $('q').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.e;
   if(S.q.has(k))S.q.delete(k);else if(S.q.size<6)S.q.add(k);else{$('msg').textContent="You can choose up to 6 qualities";return;}$('msg').textContent="";chips();draw();};
 $('th').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;S.th=b.dataset.k;S.custom=null;$('c1').value=TH[S.th][0];chips();draw();};
