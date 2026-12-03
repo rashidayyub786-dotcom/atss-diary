@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ATSS Star Post</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b5ed7"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Nastaliq+Urdu:wght@500;700&family=Poppins:wght@600;700;800&family=Lobster&family=Amiri:wght@700&family=Gulzar&display=swap" rel="stylesheet">
 <style>
@@ -59,6 +60,7 @@ textarea{width:100%;min-height:190px;border-radius:12px;border:1.5px solid var(-
 <header>
   <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="10" fill="#ffc928"/><g stroke="#ffc928" stroke-width="3" stroke-linecap="round"><path d="M22 3v6M22 35v6M3 22h6M35 22h6M8.5 8.5l4 4M31.5 31.5l4 4M8.5 35.5l4-4M31.5 12.5l4-4"/></g></svg>
   <div><h1>Star Post Maker</h1><small>Al-Tarbiyyah School System</small></div>
+  <button class="btn g" id="inst" hidden style="margin-inline-start:auto">⬇ Install App</button>
 </header>
 <main>
   <section class="pv">
@@ -304,6 +306,9 @@ function go(i,sc){steps.forEach((s,j)=>s.classList.toggle('on',j===i));[...$('ta
   if(sc){$('tabs').children[i].scrollIntoView({block:'nearest',inline:'center'});}}
 steps.forEach((s,i)=>{if(i<steps.length-1){const b=document.createElement('button');b.className='btn g nx';b.textContent='Next →';b.onclick=()=>go(i+1,1);s.appendChild(b);}});
 $('tabs').onclick=e=>{const t=e.target.closest('.tab');if(t)go(+t.dataset.i,1);};go(0);
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false;});
+$('inst').onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice;}catch(_){}dp=null;$('inst').hidden=true;};
+try{if('serviceWorker' in navigator&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(_){}
 chips();
 Promise.all(["800 78px 'Baloo 2'","700 34px 'Noto Nastaliq Urdu'","700 44px Poppins","600 32px Poppins","800 58px Poppins","400 58px Lobster","400 46px Gulzar","700 52px Amiri"].map(f=>document.fonts.load(f).catch(()=>{}))).then(draw);
 draw();
